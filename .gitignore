@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.out
+*.tgz
+*.tar
+*.zip
+*.ckpt
+*.pth
+data/
+downloads/
+archives/
+envs/
