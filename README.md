@@ -97,3 +97,13 @@ python evaluation/create_latency_comparison.py
 ```
 
 New outputs default to generated_results/ so the original results remain unchanged. Set COMPARISON_RESULTS_DIR to override the input results directory and COMPARISON_OUTPUT_DIR to override the generated output directory. The pickle inspection utility additionally accepts UNIAD_PICKLE. The historical packaging script and model-specific cluster scripts still require their original paths or manual adaptation. These path changes have not yet been execution-tested.
+
+## Environment and cluster configuration
+
+Offline analysis: use Python 3.10 or 3.11 in a separate environment and install `python -m pip install -r evaluation/requirements.txt`. These dependency ranges are proposed, not a captured environment lock.
+
+ST-P3 setup pins the recorded upstream commit. Existing Conda environments are reused rather than deleted. Override COURSE, PROJ, DATA, CKPT and ENV before submitting jobs. For Slurm, override the historical account and partition using `sbatch --account=YOUR_ACCOUNT --partition=YOUR_PARTITION SCRIPT`; the original course defaults remain in the job headers.
+
+VAD: follow the upstream installation instructions for the historical Torch 1.9.1+cu111 environment, including compatible MMDetection3D. Set VAD_WORKSPACE to the parent of VAD, mmdetection3d and envs/vad. Submit vad_run.sh from models/vad/ or set VAD_SCRIPT_DIR to its absolute directory. Obtain the official VAD_tiny.pth and temporal validation metadata separately. See models/vad/README.txt for configuration details.
+
+UniAD: use the upstream v2.0 release instructions and R101 base checkpoint. Set UNIAD_WORKSPACE to the parent of UniAD and envs/uniad2.0. The archived inference and patch files must be integrated into the upstream checkout as appropriate; see models/uniad/README.txt. Exact VAD and UniAD dependency locks and upstream commit hashes are not recorded here, so full reproduction is not yet verified.

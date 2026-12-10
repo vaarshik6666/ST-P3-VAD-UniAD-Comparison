@@ -6,9 +6,10 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=48G
 #SBATCH --time=03:00:00
-#SBATCH --output=/scratch/rob535_navarch565_f26_class_root/rob535_navarch565_f26_class/ngunabal/vad_run_%j.log
+#SBATCH --output=vad_run_%j.log
 
-BASE=/scratch/rob535_navarch565_f26_class_root/rob535_navarch565_f26_class/ngunabal
+set -e
+BASE="${VAD_WORKSPACE:?Set VAD_WORKSPACE to the directory containing VAD, mmdetection3d and envs}"
 module load python3.9-anaconda/2021.11
 module load cuda/11.3.0
 source activate $BASE/envs/vad
@@ -32,8 +33,8 @@ open('projects/configs/VAD/VAD_tiny_stage_2_bgr.py', 'w').write(s2)
 PY
 grep -n -A2 "img_norm_cfg = " projects/configs/VAD/VAD_tiny_stage_2_bgr.py
 grep -n "ego_his_encoder\|ego_lcf_feat_idx" projects/configs/VAD/VAD_tiny_stage_2_bgr.py
-python $BASE/patch_pts.py
-python $BASE/patch_keys.py
+python "${VAD_SCRIPT_DIR:-$SLURM_SUBMIT_DIR}/patch_pts.py"
+python "${VAD_SCRIPT_DIR:-$SLURM_SUBMIT_DIR}/patch_keys.py"
 grep -n "points" projects/configs/VAD/VAD_tiny_stage_2_bgr.py || echo no_points_left
 mkdir -p $BASE/vad_out
 CUDA_VISIBLE_DEVICES=0 python tools/test.py projects/configs/VAD/VAD_tiny_stage_2_bgr.py ckpts/VAD_tiny.pth --launcher none --eval bbox --tmpdir tmp --out $BASE/vad_out/vad_tiny_results.pkl

@@ -42,3 +42,8 @@ done
 missing=0
 while read -r f; do [ -f "$DATA/$f" ] || missing=$((missing+1)); done < "$LIST"
 echo "expected files: $(wc -l < "$LIST"), missing: $missing"
+
+if [ "$missing" -ne 0 ]; then
+  echo "Validation files missing; inspect downloads and clear affected done_part markers before retrying." >&2
+  exit 1
+fi

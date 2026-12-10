@@ -6,6 +6,7 @@
 #SBATCH --mem=16G
 #SBATCH --time=02:00:00
 #SBATCH --output=%x_%j.out
+set -e
 cd "$SLURM_SUBMIT_DIR"
 bash 00_clone_stp3.sh
 bash 01_env_stp3.sh

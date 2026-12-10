@@ -8,7 +8,8 @@
 #SBATCH --time=05:00:00
 #SBATCH --output=%x-%j.log
 
-S=/scratch/rob535_navarch565_f26_class_root/rob535_navarch565_f26_class/adibgn
+set -e
+S="${UNIAD_WORKSPACE:?Set UNIAD_WORKSPACE to the directory containing UniAD and envs}"
 module load python3.9-anaconda/2021.11 cuda/11.8.0
 eval "$(conda shell.bash hook)"
 conda activate $S/envs/uniad2.0
