@@ -41,9 +41,9 @@ Native collision definitions are not harmonized. Open-loop results do not establ
 
 - [ST-P3 setup and evaluation](models/stp3/)
 - [ST-P3 results](results/stp3/)
-- [VAD configuration, scripts and results](models/vad/)
-- [UniAD scripts and results](models/uniad/)
-- [Comparison scripts, failure cases and figures](evaluation/)
+- VAD: [configuration and scripts](models/vad/) · [results](results/vad/)
+- UniAD: [scripts](models/uniad/) · [results](results/uniad/)
+- [Evaluation scripts](evaluation/) · [comparison results and figures](results/comparison/)
 - [Full results and methodology](results/comparison/final/TEAM24_FINAL_RESULTS_CHECK.txt)
 
 Dataset archives, checkpoints and environments are excluded. Obtain them from [nuScenes](https://www.nuscenes.org/) and the upstream [ST-P3](https://github.com/OpenDriveLab/ST-P3), [VAD](https://github.com/hustvl/VAD) and [UniAD](https://github.com/OpenDriveLab/UniAD) projects under their applicable terms. Follow the model-specific instructions; fresh-environment reproduction has not been independently verified.
@@ -77,7 +77,7 @@ Run the sbatch commands from inside models/stp3/ (the job scripts look for commo
 
 ## ST-P3 trajectories and latency
 - results/stp3/stp3_trainval_raw.npz: ST-P3 predicted and ground-truth trajectories (tokens, pred, stp3_gt) for the 4,819 samples, from a second full run (L2 1.33 / 2.10 / 2.90 m, box collision 0.27 / 0.64 / 1.26 %).
-- results/stp3/stp3_latency_trainval.json and stp3/benchmark_stp3.py: model-only latency on an A40, batch size 1.
+- results/stp3/stp3_latency_trainval.json and models/stp3/benchmark_stp3.py: model-only latency on an A40, batch size 1.
 
 ## Results archive
 
