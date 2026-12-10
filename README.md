@@ -1,8 +1,52 @@
-# ST-P3 / VAD / UniAD comparison
+# End-to-End Autonomous Driving: ST-P3, VAD and UniAD
 
-NAVARCH 565 / ROB 535, Team 24. Controlled comparison of VAD, UniAD and ST-P3 on the nuScenes validation split.
+University of Michigan | ROB 535 / NAVARCH 565 | Fall 2026 | Team 24
 
-Each model gets its own folder with its setup scripts and results. `stp3/` is done; the other folders will be added by their owners.
+Comparison of three pretrained models on 4,819 common nuScenes validation samples, without retraining.
+
+## Common-set trajectory accuracy
+
+Mean single-horizon L2 error (m).
+
+| Model | 0.5 s | 1 s | 1.5 s | 2 s | 2.5 s | 3 s | Six-horizon mean |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| VAD-Tiny | 0.290 | 0.545 | 0.810 | 1.108 | 1.462 | 1.889 | 1.017 |
+| UniAD | 0.263 | 0.387 | 0.561 | 0.808 | 1.132 | 1.531 | 0.780 |
+| ST-P3 | 0.935 | 1.719 | 2.485 | 3.271 | 4.085 | 4.875 | 2.895 |
+
+![L2 comparison](team24_shared/analysis_neeraja/TEAM24_FINAL_CONTRIBUTION/three_model_L2_vs_horizon.png)
+
+## Latency (NVIDIA A40, batch size 1)
+
+| Measurement | Mean (ms) | FPS |
+|---|---:|---:|
+| VAD-Tiny initial forward_test | 123.41 | 8.10 |
+| UniAD model call | 748.59 | 1.34 |
+| ST-P3 forward | 664.50 | 1.50 |
+| ST-P3 forward + planning | 690.80 | 1.45 |
+
+A separate VAD timing split reports 78.28 ms model-only latency. Timing boundaries differ; FPS is reciprocal mean latency.
+
+## Reported collision metrics
+
+| Model | 1 s (%) | 2 s (%) | 3 s (%) |
+|---|---:|---:|---:|
+| ST-P3 | 0.2500 | 0.6000 | 1.2400 |
+| VAD-Tiny | 0.1038 | 0.1556 | 0.3735 |
+| UniAD | 0.0208 | 0.0415 | 0.4358 |
+
+Native collision definitions are not harmonized. Open-loop results do not establish closed-loop safety. ST-P3 native versus common-set L2 discrepancies require further verification.
+
+## Repository structure
+
+- [ST-P3 setup and evaluation](stp3/)
+- [ST-P3 results](results/)
+- [VAD configuration, scripts and results](team24_shared/vad_results/)
+- [UniAD scripts and results](team24_shared/uniad_results/)
+- [Comparison scripts, failure cases and figures](team24_shared/analysis_neeraja/)
+- [Full results and methodology](team24_shared/analysis_neeraja/TEAM24_FINAL_CONTRIBUTION/TEAM24_FINAL_RESULTS_CHECK.txt)
+
+Dataset archives, checkpoints and environments are excluded. Obtain them from [nuScenes](https://www.nuscenes.org/) and the upstream [ST-P3](https://github.com/OpenDriveLab/ST-P3), [VAD](https://github.com/hustvl/VAD) and [UniAD](https://github.com/OpenDriveLab/UniAD) projects under their applicable terms. Follow the model-specific instructions; fresh-environment reproduction has not been independently verified.
 
 ## ST-P3 result (full nuScenes val, official checkpoint, no retraining)
 
@@ -31,11 +75,9 @@ Run the sbatch commands from inside stp3/ (the job scripts look for common.sh in
 - nuScenes download hosts: the S3 host was slow for us (0.2 MB/s) and CloudFront ran at about 25 MB/s. Base URL: https://d36yt3mvayqw5m.cloudfront.net/public/v1.0/ with v1.0-trainval_meta.tgz and v1.0-trainval01_blobs.tgz to v1.0-trainval10_blobs.tgz.
 - The scripts contain the course Slurm account name and scratch path.
 
-## Update: trajectories, latency, summary
+## ST-P3 trajectories and latency
 - results/stp3_trainval_raw.npz: ST-P3 predicted and ground-truth trajectories (tokens, pred, stp3_gt) for the 4,819 samples, from a second full run (L2 1.33 / 2.10 / 2.90 m, box collision 0.27 / 0.64 / 1.26 %).
 - results/stp3_latency_trainval.json and stp3/benchmark_stp3.py: model-only latency on an A40, batch size 1.
-- results/ST-P3_work_summary.pdf: summary of the ST-P3 work.
 
 ## Team results
-- team24_shared/ is a copy of the team's shared results folder: stp3_results/, vad_results/, uniad_results/ and analysis_neeraja/. The large UniAD file e2e_results.pkl (over 20 MB) is not included and stays on the cluster.
-- results/ST-P3_work_summary.pdf summarises the ST-P3 work.
+- team24_shared/ is a copy of the team's shared results folder: stp3_results/, vad_results/, uniad_results/ and analysis_neeraja/. The large UniAD file e2e_results.pkl (approximately 1.1 GB) is not included; exported trajectories and detection summaries are available.
