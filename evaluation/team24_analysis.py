@@ -439,9 +439,9 @@ with open(os.path.join(OUT, "ANALYSIS_SUMMARY.txt"), "w") as f:
         f.write("%-12s %s\n" % (row[0], ", ".join(row[1:])))
 
     f.write("\nLIMITATIONS / REMAINING WORK\n")
-    f.write("1. UniAD per-sample trajectory coordinates have not yet been exported.\n")
-    f.write("2. Three-model trajectory overlays require UniAD per-sample predictions.\n")
-    f.write("3. Latency measurements are not yet populated.\n")
+    f.write("1. UniAD L2 here uses native JSON; the final common-reference analysis uses exported trajectories.\n")
+    f.write("2. Run team24_qualitative_analysis.py for the common-reference L2 summary and overlays.\n")
+    f.write("3. Recorded latency is summarized by create_latency_comparison.py; no new benchmark is required.\n")
     f.write("4. Collision values come from model-specific evaluators; verify exact definitions before claiming strict equivalence.\n")
     f.write("5. ST-P3 collision values are evaluator-reported values carried over from the existing team analysis script.\n")
 
@@ -465,5 +465,5 @@ print("\nThree-model L2 comparison:")
 for row in single_rows:
     print("%-12s" % row[0], row[1:])
 
-print("\nNext: extract UniAD per-sample trajectories and run the three latency benchmarks.")
+print("\nNext: run team24_qualitative_analysis.py for the common-reference comparison.")
 print("See ANALYSIS_SUMMARY.txt for limitations.")

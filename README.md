@@ -96,14 +96,33 @@ python evaluation/final_failure_analysis.py
 python evaluation/create_latency_comparison.py
 ```
 
-New outputs default to generated_results/ so the original results remain unchanged. Set COMPARISON_RESULTS_DIR to override the input results directory and COMPARISON_OUTPUT_DIR to override the generated output directory. The pickle inspection utility additionally accepts UNIAD_PICKLE. The historical packaging script and model-specific cluster scripts still require their original paths or manual adaptation. These path changes have not yet been execution-tested.
+New outputs default to generated_results/ so the original results remain unchanged. Set COMPARISON_RESULTS_DIR to override the input results directory and COMPARISON_OUTPUT_DIR to override the generated output directory. The pickle inspection utility additionally accepts UNIAD_PICKLE. The historical packaging script and model-specific cluster scripts still require their original paths or manual adaptation. All six offline scripts were successfully executed after the path changes.
 
 ## Environment and cluster configuration
 
-Offline analysis: use Python 3.10 or 3.11 in a separate environment and install `python -m pip install -r evaluation/requirements.txt`. These dependency ranges are proposed, not a captured environment lock.
+Offline analysis: use Python 3.10 or 3.11 in a separate environment and install `python -m pip install -r evaluation/requirements.txt`. These dependency ranges are not a captured environment lock. The offline run was also successful on an Apple Silicon Mac with Python 3.14, NumPy 1.26.4 (locally built), pandas 2.3.3 and Matplotlib 3.11.2; Python 3.11 is recommended for CI.
 
 ST-P3 setup pins the recorded upstream commit. Existing Conda environments are reused rather than deleted. Override COURSE, PROJ, DATA, CKPT and ENV before submitting jobs. For Slurm, override the historical account and partition using `sbatch --account=YOUR_ACCOUNT --partition=YOUR_PARTITION SCRIPT`; the original course defaults remain in the job headers.
 
 VAD: follow the upstream installation instructions for the historical Torch 1.9.1+cu111 environment, including compatible MMDetection3D. Set VAD_WORKSPACE to the parent of VAD, mmdetection3d and envs/vad. Submit vad_run.sh from models/vad/ or set VAD_SCRIPT_DIR to its absolute directory. Obtain the official VAD_tiny.pth and temporal validation metadata separately. See models/vad/README.txt for configuration details.
 
 UniAD: use the upstream v2.0 release instructions and R101 base checkpoint. Set UNIAD_WORKSPACE to the parent of UniAD and envs/uniad2.0. The archived inference and patch files must be integrated into the upstream checkout as appropriate; see models/uniad/README.txt. Exact VAD and UniAD dependency locks and upstream commit hashes are not recorded here, so full reproduction is not yet verified.
+
+## Offline reproducibility verification
+
+On December 10, 2026, the team ran all six offline evaluation scripts on macOS at commit `f8bdadf`. Python and shell syntax checks and library imports passed. All 4,819 common sample tokens were aligned in the trajectory analysis. The following regenerated CSVs matched the archived final files byte-for-byte:
+
+- `three_model_L2_summary.csv`
+- `failure_analysis_model_summary.csv`
+- `latency_comparison.csv`
+- `box_collision_comparison.csv`
+
+These checks reproduce analysis of saved predictions and recorded measurements, not fresh GPU inference. The CI workflow repeats the offline checks on Linux with Python 3.11.
+
+### Metric interpretation
+
+The headline L2 table uses `team24_qualitative_analysis.py`, which aligns all three models by token and computes Euclidean errors against VAD's ground-truth trajectories at six horizons. The mean absolute coordinate difference between VAD and UniAD ground truth is 0.00579172 m. In contrast, `team24_analysis.py` reads UniAD's native L2 values from `planning_common4819.json` (subset_first2_dropped). For example, the native value at 3 s is approximately 1.5310 m versus 1.5313 m using the common reference. The two sources are intentionally retained; the exact contribution of each native evaluator convention to the difference has not been isolated. The six-horizon mean is distinct from the mean of the 1, 2 and 3 s values and from cumulative running-mean L2.
+
+Collision values are carried over from model-specific evaluators (ST-P3 reported values, VAD saved collision arrays, UniAD native JSON). Reproducing the CSV does not independently recompute collisions or establish identical geometry, masks or aggregation. Do not infer a definitive safety ranking.
+
+Latency is historical, not measured by offline scripts. All runs used an A40 and batch size 1, but timed sample counts differ (VAD 1000, UniAD 400, ST-P3 300). The initial VAD forward_test result (123.41 ms) and separate timing split (125.20 ms total, 46.92 ms metric computation, 78.28 ms model-only) are distinct measurements; the original timing scope is not fully reconciled. UniAD times its model call after input distribution, and ST-P3 reports forward and forward-plus-planning separately. FPS is reciprocal mean latency, not end-to-end throughput. See [timing notes](results/comparison/final/LATENCY_METHODS_AND_RESULTS.txt) and [VAD benchmark details](models/vad/README.txt).
