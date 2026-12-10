@@ -14,7 +14,7 @@ Mean single-horizon L2 error (m).
 | UniAD | 0.263 | 0.387 | 0.561 | 0.808 | 1.132 | 1.531 | 0.780 |
 | ST-P3 | 0.935 | 1.719 | 2.485 | 3.271 | 4.085 | 4.875 | 2.895 |
 
-![L2 comparison](team24_shared/analysis_neeraja/TEAM24_FINAL_CONTRIBUTION/three_model_L2_vs_horizon.png)
+![L2 comparison](results/comparison/final/three_model_L2_vs_horizon.png)
 
 ## Latency (NVIDIA A40, batch size 1)
 
@@ -39,12 +39,12 @@ Native collision definitions are not harmonized. Open-loop results do not establ
 
 ## Repository structure
 
-- [ST-P3 setup and evaluation](stp3/)
-- [ST-P3 results](results/)
-- [VAD configuration, scripts and results](team24_shared/vad_results/)
-- [UniAD scripts and results](team24_shared/uniad_results/)
-- [Comparison scripts, failure cases and figures](team24_shared/analysis_neeraja/)
-- [Full results and methodology](team24_shared/analysis_neeraja/TEAM24_FINAL_CONTRIBUTION/TEAM24_FINAL_RESULTS_CHECK.txt)
+- [ST-P3 setup and evaluation](models/stp3/)
+- [ST-P3 results](results/stp3/)
+- [VAD configuration, scripts and results](models/vad/)
+- [UniAD scripts and results](models/uniad/)
+- [Comparison scripts, failure cases and figures](evaluation/)
+- [Full results and methodology](results/comparison/final/TEAM24_FINAL_RESULTS_CHECK.txt)
 
 Dataset archives, checkpoints and environments are excluded. Obtain them from [nuScenes](https://www.nuscenes.org/) and the upstream [ST-P3](https://github.com/OpenDriveLab/ST-P3), [VAD](https://github.com/hustvl/VAD) and [UniAD](https://github.com/OpenDriveLab/UniAD) projects under their applicable terms. Follow the model-specific instructions; fresh-environment reproduction has not been independently verified.
 
@@ -57,13 +57,13 @@ Dataset archives, checkpoints and environments are excluded. Obtain them from [n
 | Collision (%), this run | 0.25 | 0.60 | 1.24 | 0.70 |
 | Collision (%), VAD paper | 0.23 | 0.62 | 1.27 | 0.71 |
 
-Collision is ST-P3's box collision metric (plan_obj_box_col). Raw output: results/stp3_full_val_metrics.txt.
+Collision is ST-P3's box collision metric (plan_obj_box_col). Raw output: results/stp3/stp3_full_val_metrics.txt.
 
 Run details: ST-P3 commit 69aabefd2610951d9e34238142776ed2228673be, NVIDIA A40, 4,819 samples (the 6,019 val keyframes minus the 2 past and 6 future frames ST-P3 needs per scene), 1 h 6 min, run on Nov 20, 2026. These are ST-P3's own metrics, not the shared evaluation script.
 
 ## Reproduce on Great Lakes
 
-Run the sbatch commands from inside stp3/ (the job scripts look for common.sh in the folder you submit from).
+Run the sbatch commands from inside models/stp3/ (the job scripts look for common.sh in the folder you submit from).
 
 1. Edit common.sh (paths and Slurm account), then run: sbatch build_env.sbatch. It clones ST-P3, builds the environment and downloads the checkpoint.
 2. Put nuScenes in data/nuscenes: v1.0-trainval metadata, CAN bus, and the map expansion (link the JSON files from maps/expansion into maps/). Then run: sbatch fetch_val_data.sbatch. It extracts the camera keyframes of the val scenes (about 36,000 files) from the 10 trainval archives and needs urls.txt with 11 links (metadata first, then parts 1 to 10).
@@ -76,8 +76,9 @@ Run the sbatch commands from inside stp3/ (the job scripts look for common.sh in
 - The scripts contain the course Slurm account name and scratch path.
 
 ## ST-P3 trajectories and latency
-- results/stp3_trainval_raw.npz: ST-P3 predicted and ground-truth trajectories (tokens, pred, stp3_gt) for the 4,819 samples, from a second full run (L2 1.33 / 2.10 / 2.90 m, box collision 0.27 / 0.64 / 1.26 %).
-- results/stp3_latency_trainval.json and stp3/benchmark_stp3.py: model-only latency on an A40, batch size 1.
+- results/stp3/stp3_trainval_raw.npz: ST-P3 predicted and ground-truth trajectories (tokens, pred, stp3_gt) for the 4,819 samples, from a second full run (L2 1.33 / 2.10 / 2.90 m, box collision 0.27 / 0.64 / 1.26 %).
+- results/stp3/stp3_latency_trainval.json and stp3/benchmark_stp3.py: model-only latency on an A40, batch size 1.
 
-## Team results
-- team24_shared/ is a copy of the team's shared results folder: stp3_results/, vad_results/, uniad_results/ and analysis_neeraja/. The large UniAD file e2e_results.pkl (approximately 1.1 GB) is not included; exported trajectories and detection summaries are available.
+## Results archive
+
+Model outputs are under results/stp3/, results/vad/, results/uniad/ and results/comparison/. Original shared-folder provenance is preserved in evaluation/shared_folder_provenance.txt. Historical scripts and logs may reference original Great Lakes paths; adapt these before rerunning. The large UniAD raw pickle is excluded.
