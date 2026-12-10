@@ -30,3 +30,8 @@ Run the sbatch commands from inside stp3/ (the job scripts look for common.sh in
 - ST-P3 needs the CAN bus data, and Shapely below 2.0 (the pinned nuScenes devkit 1.1.0 breaks on Shapely 2).
 - nuScenes download hosts: the S3 host was slow for us (0.2 MB/s) and CloudFront ran at about 25 MB/s. Base URL: https://d36yt3mvayqw5m.cloudfront.net/public/v1.0/ with v1.0-trainval_meta.tgz and v1.0-trainval01_blobs.tgz to v1.0-trainval10_blobs.tgz.
 - The scripts contain the course Slurm account name and scratch path.
+
+## Update: trajectories, latency, summary
+- results/stp3_trainval_raw.npz: ST-P3 predicted and ground-truth trajectories (tokens, pred, stp3_gt) for the 4,819 samples, from a second full run (L2 1.33 / 2.10 / 2.90 m, box collision 0.27 / 0.64 / 1.26 %).
+- results/stp3_latency_trainval.json and stp3/benchmark_stp3.py: model-only latency on an A40, batch size 1.
+- results/ST-P3_work_summary.pdf: summary of the ST-P3 work.
