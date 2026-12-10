@@ -1,4 +1,9 @@
 import os
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS = Path(os.environ.get("COMPARISON_RESULTS_DIR", str(REPO_ROOT / "results"))).expanduser().resolve()
+RUN_OUTPUT = Path(os.environ.get("COMPARISON_OUTPUT_DIR", str(REPO_ROOT / "generated_results"))).expanduser().resolve()
 import json
 import csv
 import numpy as np
@@ -13,15 +18,15 @@ import matplotlib.pyplot as plt
 # Dataset: nuScenes validation, common 4819 samples
 # ============================================================
 
-BASE = "/scratch/rob535_navarch565_f26_class_root/rob535_navarch565_f26_class/shared_data/TEAM24"
-OUT = "/home/gneeraja/TEAM24_analysis_outputs"
+BASE = RESULTS
+OUT = RUN_OUTPUT
 
 os.makedirs(OUT, exist_ok=True)
 
-STP3_FILE = os.path.join(BASE, "stp3_results/stp3_trainval_raw.npz")
-VAD_FILE = os.path.join(BASE, "vad_results/vad_tiny_traj.npz")
-UNIAD_JSON = os.path.join(BASE, "uniad_results/planning_common4819.json")
-UNIAD_CASES = os.path.join(BASE, "uniad_results/uniad_3s_cases.csv")
+STP3_FILE = os.path.join(BASE, "stp3/shared/stp3_trainval_raw.npz")
+VAD_FILE = os.path.join(BASE, "vad/vad_tiny_traj.npz")
+UNIAD_JSON = os.path.join(BASE, "uniad/planning_common4819.json")
+UNIAD_CASES = os.path.join(BASE, "uniad/uniad_3s_cases.csv")
 
 def save_csv(filename, header, rows):
     with open(os.path.join(OUT, filename), "w", newline="") as f:

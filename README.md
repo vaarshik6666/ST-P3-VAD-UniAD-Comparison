@@ -82,3 +82,18 @@ Run the sbatch commands from inside models/stp3/ (the job scripts look for commo
 ## Results archive
 
 Model outputs are under results/stp3/, results/vad/, results/uniad/ and results/comparison/. Original shared-folder provenance is preserved in evaluation/shared_folder_provenance.txt. Historical scripts and logs may reference original Great Lakes paths; adapt these before rerunning. The large UniAD raw pickle is excluded.
+
+## Offline evaluation
+
+From the repository root, install NumPy, pandas and Matplotlib in a separate Python environment. Run the following scripts in order:
+
+```bash
+python evaluation/team24_analysis.py
+python evaluation/team24_qualitative_analysis.py
+python evaluation/select_scenario_cases.py
+python evaluation/plot_scenario_comparisons.py
+python evaluation/final_failure_analysis.py
+python evaluation/create_latency_comparison.py
+```
+
+New outputs default to generated_results/ so the original results remain unchanged. Set COMPARISON_RESULTS_DIR to override the input results directory and COMPARISON_OUTPUT_DIR to override the generated output directory. The pickle inspection utility additionally accepts UNIAD_PICKLE. The historical packaging script and model-specific cluster scripts still require their original paths or manual adaptation. These path changes have not yet been execution-tested.

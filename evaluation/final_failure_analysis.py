@@ -1,11 +1,16 @@
 import os
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS = Path(os.environ.get("COMPARISON_RESULTS_DIR", str(REPO_ROOT / "results"))).expanduser().resolve()
+RUN_OUTPUT = Path(os.environ.get("COMPARISON_OUTPUT_DIR", str(REPO_ROOT / "generated_results"))).expanduser().resolve()
 import numpy as np
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-BASE = "analysis_neeraja/TEAM24_analysis_outputs"
+BASE = RUN_OUTPUT
 INPUT = os.path.join(BASE, "failure_cases_all_models.csv")
 os.makedirs(BASE, exist_ok=True)
 

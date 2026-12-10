@@ -1,4 +1,9 @@
 import os
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS = Path(os.environ.get("COMPARISON_RESULTS_DIR", str(REPO_ROOT / "results"))).expanduser().resolve()
+RUN_OUTPUT = Path(os.environ.get("COMPARISON_OUTPUT_DIR", str(REPO_ROOT / "generated_results"))).expanduser().resolve()
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -6,14 +11,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-OUT = "analysis_neeraja/TEAM24_analysis_outputs"
+OUT = RUN_OUTPUT
 os.makedirs(OUT, exist_ok=True)
 
 print("Loading data...")
 
 # Load trajectories
-vad = np.load("vad_results/vad_tiny_traj.npz")
-stp = np.load("stp3_results/stp3_trainval_raw.npz")
+vad = np.load(RESULTS / "vad/vad_tiny_traj.npz")
+stp = np.load(RESULTS / "stp3/shared/stp3_trainval_raw.npz")
 
 vad_tokens = vad["tokens"].astype(str)
 stp_tokens = stp["tokens"].astype(str)
@@ -24,7 +29,7 @@ vad_gt = vad["gt"].astype(float)
 stp_pred_raw = stp["pred"].astype(float)
 stp_gt_raw = stp["stp3_gt"].astype(float)
 
-uniad = pd.read_csv("uniad_results/uniad_traj_4819.csv")
+uniad = pd.read_csv(RESULTS / "uniad/uniad_traj_4819.csv")
 uniad_tokens = uniad["token"].astype(str).to_numpy()
 
 horizons = [0.5, 1, 1.5, 2, 2.5, 3]

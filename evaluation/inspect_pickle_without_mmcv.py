@@ -1,8 +1,13 @@
 import os
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS = Path(os.environ.get("COMPARISON_RESULTS_DIR", str(REPO_ROOT / "results"))).expanduser().resolve()
+RUN_OUTPUT = Path(os.environ.get("COMPARISON_OUTPUT_DIR", str(REPO_ROOT / "generated_results"))).expanduser().resolve()
 import re
 import zipfile
 
-path = "uniad_results/e2e_results.pkl"
+path = Path(os.environ.get("UNIAD_PICKLE", str(RESULTS / "uniad/e2e_results.pkl"))).expanduser()
 limit = 128 * 1024 * 1024
 
 print("UNIAD PICKLE INSPECTION")

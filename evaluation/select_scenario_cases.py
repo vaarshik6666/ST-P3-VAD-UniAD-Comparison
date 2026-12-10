@@ -1,13 +1,18 @@
 import os
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS = Path(os.environ.get("COMPARISON_RESULTS_DIR", str(REPO_ROOT / "results"))).expanduser().resolve()
+RUN_OUTPUT = Path(os.environ.get("COMPARISON_OUTPUT_DIR", str(REPO_ROOT / "generated_results"))).expanduser().resolve()
 import numpy as np
 import pandas as pd
 
-OUT = "analysis_neeraja/TEAM24_analysis_outputs"
+OUT = RUN_OUTPUT
 os.makedirs(OUT, exist_ok=True)
 
 print("Loading trajectories...")
 
-df = pd.read_csv("uniad_results/uniad_traj_4819.csv")
+df = pd.read_csv(RESULTS / "uniad/uniad_traj_4819.csv")
 errors = pd.read_csv(os.path.join(OUT, "failure_cases_all_models.csv"))
 
 # Merge each model's 3-second error into the sample table.
