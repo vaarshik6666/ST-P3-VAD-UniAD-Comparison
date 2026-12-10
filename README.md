@@ -126,3 +126,14 @@ The headline L2 table uses `team24_qualitative_analysis.py`, which aligns all th
 Collision values are carried over from model-specific evaluators (ST-P3 reported values, VAD saved collision arrays, UniAD native JSON). Reproducing the CSV does not independently recompute collisions or establish identical geometry, masks or aggregation. Do not infer a definitive safety ranking.
 
 Latency is historical, not measured by offline scripts. All runs used an A40 and batch size 1, but timed sample counts differ (VAD 1000, UniAD 400, ST-P3 300). The initial VAD forward_test result (123.41 ms) and separate timing split (125.20 ms total, 46.92 ms metric computation, 78.28 ms model-only) are distinct measurements; the original timing scope is not fully reconciled. UniAD times its model call after input distribution, and ST-P3 reports forward and forward-plus-planning separately. FPS is reciprocal mean latency, not end-to-end throughput. See [timing notes](results/comparison/final/LATENCY_METHODS_AND_RESULTS.txt) and [VAD benchmark details](models/vad/README.txt).
+
+## Research references and upstream attribution
+
+- Hu et al., **ST-P3: End-to-end Vision-based Autonomous Driving via Spatial-Temporal Feature Learning**, ECCV 2022. [Official code and citation](https://github.com/OpenDriveLab/ST-P3).
+- Jiang et al., **VAD: Vectorized Scene Representation for Efficient Autonomous Driving**, ICCV 2023. [Official code](https://github.com/hustvl/VAD) · [Paper](https://arxiv.org/abs/2303.12077).
+- Hu et al., **Planning-oriented Autonomous Driving**, CVPR 2023. [Official code and citation](https://github.com/OpenDriveLab/UniAD/tree/v2.0).
+- Caesar et al., **nuScenes: A Multimodal Dataset for Autonomous Driving**, CVPR 2020. [Dataset](https://www.nuscenes.org/).
+
+### Licensing
+
+The upstream ST-P3, VAD and UniAD repositories identify their code as Apache-2.0 licensed, subject to component-specific notices and exceptions. See their original license terms: [ST-P3](https://github.com/OpenDriveLab/ST-P3/blob/main/LICENSE), [VAD](https://github.com/hustvl/VAD/blob/main/LICENSE), [UniAD v2.0](https://github.com/OpenDriveLab/UniAD/blob/v2.0/LICENSE). Model configurations, evaluation adaptations and patches in this repository may incorporate upstream code; upstream copyright and license obligations continue to apply. This attribution is not a file-by-file license audit. Dataset-derived outputs, checkpoints and data are subject to their respective terms; consult the nuScenes dataset agreement before redistribution. No blanket license is granted for Team 24 original contributions pending agreement among rights holders.
