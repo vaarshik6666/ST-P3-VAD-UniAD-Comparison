@@ -1,0 +1,8 @@
+VAD-Tiny model-only latency (patched method: forward_test)
+GPU: NVIDIA A40 | torch 1.9.1+cu111 | CUDA 11.1 | batch size 1
+config fp16 setting: None (None means plain fp32)
+warm-up samples skipped: 50 | timed samples: 1000
+timing: torch.cuda.synchronize() before and after the model forward; excludes data loading, host-to-GPU copy and evaluation
+mean 123.41 ms | median 121.46 ms | p95 144.65 ms | std 17.84 ms | min 97.88 ms | max 553.52 ms
+FPS (1000/mean) 8.10 | FPS (1000/median) 8.23
+NOTE: this file times forward_test INCLUDING the planning-metric computation. For model-only use vad_tiny_latency_split.txt

@@ -1,0 +1,24 @@
+UNIAD PICKLE INSPECTION
+File: uniad_results/e2e_results.pkl
+Size: 1.14 GB
+
+Checking file format...
+Format: Raw pickle or another binary format
+
+Relevant field names found:
+  bbox_resultsq
+  boxes_3d_detq
+  boxes_3dqFh
+  labels_3d_detq
+  labels_3dq
+  planning_traj_gtr
+  planning_trajr
+  scores_3d_detq
+  scores_3dqSh
+  sdc_boxes_3dq
+  sdc_scores_3dq
+  sdc_track_bbox_resultsq
+  tokenq
+  track_bbox_resultsq
+
+Inspection finished. Original file unchanged.

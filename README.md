@@ -35,3 +35,7 @@ Run the sbatch commands from inside stp3/ (the job scripts look for common.sh in
 - results/stp3_trainval_raw.npz: ST-P3 predicted and ground-truth trajectories (tokens, pred, stp3_gt) for the 4,819 samples, from a second full run (L2 1.33 / 2.10 / 2.90 m, box collision 0.27 / 0.64 / 1.26 %).
 - results/stp3_latency_trainval.json and stp3/benchmark_stp3.py: model-only latency on an A40, batch size 1.
 - results/ST-P3_work_summary.pdf: summary of the ST-P3 work.
+
+## Team results
+- team24_shared/ is a copy of the team's shared results folder: stp3_results/, vad_results/, uniad_results/ and analysis_neeraja/. The large UniAD file e2e_results.pkl (over 20 MB) is not included and stays on the cluster.
+- results/ST-P3_work_summary.pdf summarises the ST-P3 work.

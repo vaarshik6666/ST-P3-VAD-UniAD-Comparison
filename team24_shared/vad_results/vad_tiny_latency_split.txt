@@ -1,0 +1,7 @@
+VAD-Tiny latency split (forward_test patched)
+GPU: NVIDIA A40 | torch 1.9.1+cu111 | CUDA 11.1 | batch size 1 | fp32
+warm-up skipped: 50 | timed samples: 1000 | cuda-synchronized timers
+forward_test total:            mean 125.20 ms | median 124.31 ms | p95 145.89 ms | std 11.57 | min 97.79 | max 167.76
+planning-metric computation:   mean 46.92 ms | median 45.97 ms | p95 65.94 ms | std 10.81 | min 18.54 | max 90.45 (called in 1000 of 1000 samples)
+model-only = total - metric:   mean 78.28 ms | median 77.68 ms | p95 82.66 ms | std 2.53 | min 74.76 | max 101.18
+FPS model-only (1000/mean) 12.77 | (1000/median) 12.87

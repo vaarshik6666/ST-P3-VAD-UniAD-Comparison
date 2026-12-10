@@ -1,0 +1,49 @@
+TEAM 24: LATENCY AND FPS RESULTS
+
+Hardware and batch:
+- All three measurements are reported on an NVIDIA A40 at batch size 1.
+- VAD-Tiny: FP32; 50 warmups and 1000 timed samples.
+- UniAD: 20 warmups and 400 timed samples.
+- ST-P3: FP32; 20 warmups and 300 timed samples.
+
+Reported model-call measurements:
+- VAD-Tiny: mean 123.41 ms; median 121.46 ms; p95 144.65 ms;
+  reciprocal-mean FPS 8.10.
+- UniAD: mean 748.59 ms; median 710.92 ms; p95 944.45 ms;
+  reciprocal-mean FPS 1.34.
+- ST-P3 forward pass: mean 664.50 ms; median 665.00 ms;
+  p95 667.10 ms; reciprocal-mean FPS 1.50.
+- ST-P3 total forward-plus-planning: mean 690.80 ms;
+  median 688.80 ms; p95 696.60 ms; reciprocal-mean FPS 1.45.
+- ST-P3 planning-only: mean 26.30 ms. This is a component timing,
+  not a full-model FPS.
+
+Timing scope:
+- VAD-Tiny times forward_test with CUDA synchronization. Its reported
+  scope excludes data loading and host-to-GPU copy.
+- UniAD performs data loading and scatter_kwargs before starting its
+  timer. It synchronizes CUDA before and after the model call:
+  mod(return_loss=False, rescale=True, **kw). Thus the timer excludes
+  dataloader and explicit scatter/input-distribution time, and measures
+  the model call and processing inside that call.
+- ST-P3 timing uses preloaded GPU samples. Forward-pass timing excludes
+  data loading and GPU transfer. The reported total adds planning.
+
+Interpretation and limitations:
+- These are reported measurements, not a newly rerun, strictly
+  standardized benchmark.
+- The timing boundaries are similar at a broad model-call level but
+  are not guaranteed to be identical across repositories.
+- The number of timed samples differs.
+- UniAD's precision should be confirmed from its benchmark configuration
+  before describing all three as a verified FP32 comparison.
+- FPS values are reciprocals of mean latency, not independently measured
+  throughput under continuous batching.
+- Do not describe these as end-to-end driving-system FPS.
+
+Recommended poster wording:
+"On an NVIDIA A40 at batch size 1, the reported model-call latency was
+123.4 ms for VAD-Tiny, 748.6 ms for UniAD, and 664.5 ms for the ST-P3
+forward pass. ST-P3's forward-plus-planning latency was 690.8 ms.
+Measurements exclude data loading and are reported using each model's
+benchmark implementation; timing boundaries are not fully identical."

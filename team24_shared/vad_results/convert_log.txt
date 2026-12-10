@@ -1,0 +1,31 @@
+No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+results 6019 infos 6019
+info keys: ['cams', 'can_bus', 'ego2global_rotation', 'ego2global_translation', 'frame_idx', 'fut_valid_flag', 'gt_agent_fut_goal', 'gt_agent_fut_masks', 'gt_agent_fut_trajs', 'gt_agent_fut_yaw', 'gt_agent_lcf_feat', 'gt_boxes', 'gt_ego_fut_cmd', 'gt_ego_fut_masks', 'gt_ego_fut_trajs', 'gt_ego_his_trajs', 'gt_ego_lcf_feat', 'gt_names', 'gt_velocity', 'lidar2ego_rotation', 'lidar2ego_translation', 'lidar_path', 'map_location', 'next', 'num_lidar_pts', 'num_radar_pts', 'prev', 'scene_token', 'sweeps', 'timestamp', 'token', 'valid_flag']
+valid frames: 5119  command mismatches: 0
+
+CHECK on VAD-valid frames (builtin vs recomputed)
+1s builtin 0.4627 | at-t 0.6048 | averaged 0.4627 | maxdiff vs at-t 1.61419 | vs averaged 0.00000
+2s builtin 0.7635 | at-t 1.2286 | averaged 0.7635 | maxdiff vs at-t 4.98070 | vs averaged 0.00000
+3s builtin 1.1215 | at-t 2.0646 | averaged 1.1215 | maxdiff vs at-t 8.92514 | vs averaged 0.00000
+
+common frames kept: 4819  all valid: True
+COMMON-4819 L2 at-t   1/2/3s: [0.5447, 1.1084, 1.8887]
+COMMON-4819 L2 avg-def 1/2/3s: [0.4176, 0.6884, 1.0173]
+COMMON-4819 box collision %% (builtin def) 1/2/3s: [0.104, 0.156, 0.374]
+COMMON-4819 point collision %% (builtin def) 1/2/3s: [0.0, 0.0052, 0.0069]
+saved npz
+
+UniAD definition (error at each single time), nuScenes val, common 4819 frames
+model                      |    L2 1s      2s      3s     avg |   col 1s      2s      3s     avg
+ST-P3 (ours, 4819)         |     1.72    3.27    4.88    3.29 |      n/a     n/a     n/a     n/a
+UniAD (ours, 4819)         |     0.39    0.81    1.53    0.91 |     0.02    0.04    0.44    0.17
+VAD-Tiny (ours, 4819)      |     0.54    1.11    1.89    1.18 |      n/a     n/a     n/a     n/a
+
+ST-P3 definition (average from 0 s up to each time), nuScenes val, common 4819 frames
+model                      |    L2 1s      2s      3s     avg |   col 1s      2s      3s     avg
+ST-P3 (ours, 4819)         |     1.33    2.10    2.90    2.11 |     0.25    0.60    1.24    0.70
+UniAD (ours, 4819)         |     0.32    0.50    0.78    0.54 |     0.02    0.02    0.12    0.05
+VAD-Tiny (ours, 4819)      |     0.42    0.69    1.02    0.71 |      n/a     n/a     n/a     n/a
+
+L2 in m, collision in % (box). Collision for ST-P3 and UniAD comes from their own evaluators.
+CONVERT_DONE

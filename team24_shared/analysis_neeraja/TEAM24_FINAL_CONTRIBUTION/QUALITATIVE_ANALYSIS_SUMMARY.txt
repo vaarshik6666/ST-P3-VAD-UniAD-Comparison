@@ -1,0 +1,33 @@
+TEAM 24 - THREE MODEL QUALITATIVE ANALYSIS
+==========================================
+
+Common samples: 4819
+Models: VAD-Tiny, UniAD, ST-P3
+Prediction horizons: 0.5 to 3.0 seconds
+All predictions aligned by nuScenes token.
+No coordinate-axis sign flips were applied.
+Mean absolute GT difference, VAD vs UniAD: 0.00579172 m
+
+MEAN L2 ERROR BY HORIZON (m)
+   model  L2_0.5s_m  L2_1.0s_m  L2_1.5s_m  L2_2.0s_m  L2_2.5s_m  L2_3.0s_m  six_horizon_mean_L2_m
+VAD-Tiny     0.2905     0.5447     0.8102     1.1084     1.4617     1.8887                 1.0173
+   UniAD     0.2629     0.3867     0.5607     0.8080     1.1320     1.5313                 0.7803
+   ST-P3     0.9345     1.7187     2.4850     3.2712     4.0851     4.8754                 2.8950
+
+REPRESENTATIVE CASES
+                 selection                            token  STP3_3s_error_m  VAD_3s_error_m  UniAD_3s_error_m  STP3_mean_error_m  VAD_mean_error_m  UniAD_mean_error_m
+         median_STP3_error 79aff65b2bac421da7744d43b2de7bb3           3.5565          1.3312            0.9277             2.3321            0.5918              0.3460
+90th_percentile_STP3_error abc3bcd0053842e482d2296fc55cc405          10.7980          0.0077            0.2530             6.4557            0.0042              0.2492
+          worst_STP3_error ba27b2b3711a46c2969c60269ce4c0ef          28.3190          3.3740            0.0040            16.5140            1.6256              0.0024
+
+OUTPUT FILES
+- failure_cases_all_models.csv
+- top_50_failures_all_models.csv
+- three_model_L2_summary.csv
+- representative_trajectory_samples_all_models.csv
+- trajectory_overlay_median_STP3_error.png
+- trajectory_overlay_90th_percentile_STP3_error.png
+- trajectory_overlay_worst_STP3_error.png
+- three_model_L2_vs_horizon.png
+
+NOTE: Representative cases are selected by ST-P3 3-second error. They are not classified as straight driving, turns, lane changes, or dense traffic. Such labels require verified scene context or maneuver metadata.

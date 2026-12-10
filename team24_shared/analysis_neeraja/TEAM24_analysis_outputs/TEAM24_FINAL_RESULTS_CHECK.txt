@@ -1,0 +1,109 @@
+========== THREE-MODEL L2 SUMMARY ==========
+model,L2_0.5s_m,L2_1.0s_m,L2_1.5s_m,L2_2.0s_m,L2_2.5s_m,L2_3.0s_m,six_horizon_mean_L2_m
+VAD-Tiny,0.29045579434844726,0.5446540615024087,0.8101986510870758,1.1084283144350595,1.4616928213421005,1.888660828902636,1.017348411936288
+UniAD,0.2628776269536169,0.3866796846065868,0.5607247754413317,0.8079544998404958,1.132049848643097,1.531269182023981,0.7802592695848516
+ST-P3,0.9345163097513647,1.7187144050812337,2.484965919622131,3.2712329818059436,4.085145385751551,4.875419567948272,2.894999094993416
+
+========== LATENCY COMPARISON ==========
+model,measurement,mean_ms,median_ms,p95_ms,fps_mean,timed_samples,warmup_samples,gpu,precision,scope
+VAD-Tiny,Model forward,123.41,121.46,144.65,8.10307106393323,1000,50,NVIDIA A40,FP32,forward_test; excludes data loading and host-to-GPU copy
+UniAD,Model call,748.5854,710.9176,944.4516,1.3358529300731752,400,20,NVIDIA A40,As reported in benchmark environment,"mod(return_loss=False, rescale=True, **kw); excludes dataloader and scatter_kwargs"
+ST-P3,Forward pass,664.5,665.0,667.1,1.5048908954100828,300,20,NVIDIA A40,FP32,forward pass on preloaded GPU samples; excludes data loading and GPU transfer
+ST-P3,Total (forward + planning),690.8,688.8,696.6,1.447596988998263,300,20,NVIDIA A40,FP32,forward pass plus planning; excludes data loading and GPU transfer
+ST-P3,Planning only,26.3,23.8,34.4,38.02281368821293,300,20,NVIDIA A40,FP32,planning component only; not a full-model FPS
+
+========== LATENCY METHODOLOGY ==========
+TEAM 24: LATENCY AND FPS RESULTS
+
+Hardware and batch:
+- All three measurements are reported on an NVIDIA A40 at batch size 1.
+- VAD-Tiny: FP32; 50 warmups and 1000 timed samples.
+- UniAD: 20 warmups and 400 timed samples.
+- ST-P3: FP32; 20 warmups and 300 timed samples.
+
+Reported model-call measurements:
+- VAD-Tiny: mean 123.41 ms; median 121.46 ms; p95 144.65 ms;
+  reciprocal-mean FPS 8.10.
+- UniAD: mean 748.59 ms; median 710.92 ms; p95 944.45 ms;
+  reciprocal-mean FPS 1.34.
+- ST-P3 forward pass: mean 664.50 ms; median 665.00 ms;
+  p95 667.10 ms; reciprocal-mean FPS 1.50.
+- ST-P3 total forward-plus-planning: mean 690.80 ms;
+  median 688.80 ms; p95 696.60 ms; reciprocal-mean FPS 1.45.
+- ST-P3 planning-only: mean 26.30 ms. This is a component timing,
+  not a full-model FPS.
+
+Timing scope:
+- VAD-Tiny times forward_test with CUDA synchronization. Its reported
+  scope excludes data loading and host-to-GPU copy.
+- UniAD performs data loading and scatter_kwargs before starting its
+  timer. It synchronizes CUDA before and after the model call:
+  mod(return_loss=False, rescale=True, **kw). Thus the timer excludes
+  dataloader and explicit scatter/input-distribution time, and measures
+  the model call and processing inside that call.
+- ST-P3 timing uses preloaded GPU samples. Forward-pass timing excludes
+  data loading and GPU transfer. The reported total adds planning.
+
+Interpretation and limitations:
+- These are reported measurements, not a newly rerun, strictly
+  standardized benchmark.
+- The timing boundaries are similar at a broad model-call level but
+  are not guaranteed to be identical across repositories.
+- The number of timed samples differs.
+- UniAD's precision should be confirmed from its benchmark configuration
+  before describing all three as a verified FP32 comparison.
+- FPS values are reciprocals of mean latency, not independently measured
+  throughput under continuous batching.
+- Do not describe these as end-to-end driving-system FPS.
+
+Recommended poster wording:
+"On an NVIDIA A40 at batch size 1, the reported model-call latency was
+123.4 ms for VAD-Tiny, 748.6 ms for UniAD, and 664.5 ms for the ST-P3
+forward pass. ST-P3's forward-plus-planning latency was 690.8 ms.
+Measurements exclude data loading and are reported using each model's
+benchmark implementation; timing boundaries are not fully identical."
+
+========== COLLISION COMPARISON ==========
+Model,Collision_1s_percent,Collision_2s_percent,Collision_3s_percent,Mean_1_2_3s_percent
+ST-P3,0.2500,0.6000,1.2400,0.6967
+VAD-Tiny,0.1038,0.1556,0.3735,0.2110
+UniAD,0.0208,0.0415,0.4358,0.1660
+
+========== QUALITATIVE ANALYSIS ==========
+TEAM 24 - THREE MODEL QUALITATIVE ANALYSIS
+==========================================
+
+Common samples: 4819
+Models: VAD-Tiny, UniAD, ST-P3
+Prediction horizons: 0.5 to 3.0 seconds
+All predictions aligned by nuScenes token.
+No coordinate-axis sign flips were applied.
+Mean absolute GT difference, VAD vs UniAD: 0.00579172 m
+
+MEAN L2 ERROR BY HORIZON (m)
+   model  L2_0.5s_m  L2_1.0s_m  L2_1.5s_m  L2_2.0s_m  L2_2.5s_m  L2_3.0s_m  six_horizon_mean_L2_m
+VAD-Tiny     0.2905     0.5447     0.8102     1.1084     1.4617     1.8887                 1.0173
+   UniAD     0.2629     0.3867     0.5607     0.8080     1.1320     1.5313                 0.7803
+   ST-P3     0.9345     1.7187     2.4850     3.2712     4.0851     4.8754                 2.8950
+
+REPRESENTATIVE CASES
+                 selection                            token  STP3_3s_error_m  VAD_3s_error_m  UniAD_3s_error_m  STP3_mean_error_m  VAD_mean_error_m  UniAD_mean_error_m
+         median_STP3_error 79aff65b2bac421da7744d43b2de7bb3           3.5565          1.3312            0.9277             2.3321            0.5918              0.3460
+90th_percentile_STP3_error abc3bcd0053842e482d2296fc55cc405          10.7980          0.0077            0.2530             6.4557            0.0042              0.2492
+          worst_STP3_error ba27b2b3711a46c2969c60269ce4c0ef          28.3190          3.3740            0.0040            16.5140            1.6256              0.0024
+
+OUTPUT FILES
+- failure_cases_all_models.csv
+- top_50_failures_all_models.csv
+- three_model_L2_summary.csv
+- representative_trajectory_samples_all_models.csv
+- trajectory_overlay_median_STP3_error.png
+- trajectory_overlay_90th_percentile_STP3_error.png
+- trajectory_overlay_worst_STP3_error.png
+- three_model_L2_vs_horizon.png
+
+NOTE: Representative cases are selected by ST-P3 3-second error. They are not classified as straight driving, turns, lane changes, or dense traffic. Such labels require verified scene context or maneuver metadata.
+
+========== SCENARIO CANDIDATE COUNTS ==========
+Total selected candidates: 30
+scenario_candidate {'Straight-driving candidate': 10, 'Turning candidate': 10, 'Lateral-shift candidate': 10}

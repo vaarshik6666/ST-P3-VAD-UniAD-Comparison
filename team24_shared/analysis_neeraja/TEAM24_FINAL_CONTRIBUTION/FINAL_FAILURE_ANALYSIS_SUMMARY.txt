@@ -1,0 +1,38 @@
+TEAM 24 - FINAL FAILURE CASE ANALYSIS
+=======================================================
+
+Common samples analyzed: 4819
+Models: ST-P3, VAD-Tiny, UniAD
+Error metric: Mean Euclidean trajectory error over six horizons
+
+MODEL ERROR SUMMARY
+          sample_count  mean_error_m  median_error_m  maximum_error_m  mean_3s_error_m  maximum_3s_error_m
+model                                                                                                     
+ST-P3             4819      2.894999        2.080555        16.513994         4.875420           28.319022
+VAD-Tiny          4819      1.017348        0.895721         5.013957         1.888661           10.425874
+UniAD             4819      0.780259        0.676836         4.650340         1.531269            9.172210
+
+TOP 10 COMMONLY DIFFICULT SAMPLES
+                                  ST-P3_mean_error_m  VAD-Tiny_mean_error_m  UniAD_mean_error_m  average_raw_error_m  average_error_percentile  models_above_90th_percentile
+token                                                                                                                                                                       
+a484d76a40e24d549a0ab412d0a843d0            8.062596               4.808898            4.225272             5.698922                  0.979387                             3
+6f8d7a927c524cb8b3526b9b798a5a53            9.661827               2.209768            3.341413             5.071003                  0.968458                             3
+bc01f04e234f47a1b985aa16654f86e4            8.315563               2.496173            3.155260             4.655665                  0.967974                             3
+a38cd83451774e5f89fce6eb45b3ac8a           13.931560               3.690284            1.455800             6.359215                  0.963270                             2
+3307d1211dfd442db4a6ae544c2ae197            9.879022               2.096469            2.471568             4.815686                  0.961403                             3
+b1c6966bd3a547ed82273d837490e63a            9.086918               3.452494            1.654365             4.731259                  0.961126                             3
+52ee039a8a97433987bba833d15396ab            7.016484               2.533653            3.031139             4.193759                  0.959743                             3
+96d66c41d3dc42b193bf1a091ac103a3            8.185597               2.207133            3.256997             4.549909                  0.959397                             3
+70fef2d1874f4a4197bcc6ce86fe9845            5.873007               3.274396            2.638136             3.928513                  0.954970                             2
+a8a578a007ef4c5483ec5c46fb3204fb            6.227698               3.598487            2.030599             3.952261                  0.952964                             2
+
+SAMPLES ABOVE EACH MODEL'S 90TH PERCENTILE
+ST-P3: 482 samples
+VAD-Tiny: 482 samples
+UniAD: 482 samples
+
+INTERPRETATION NOTES
+- Common failures are ranked using the average within-model percentile, not raw error, so one model's larger error scale does not dominate the ranking.
+- Model-specific cases are ranked by the gap between a model's error percentile and the average percentile of the other two.
+- These are trajectory-error outliers. They do not establish the scene cause or traffic density.
+- Scene-level interpretation requires matching sample tokens to verified scene metadata or visual evidence.

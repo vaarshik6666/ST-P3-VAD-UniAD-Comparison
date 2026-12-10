@@ -1,0 +1,4 @@
+Model,Collision_1s_percent,Collision_2s_percent,Collision_3s_percent,Mean_1_2_3s_percent
+ST-P3,0.2500,0.6000,1.2400,0.6967
+VAD-Tiny,0.1038,0.1556,0.3735,0.2110
+UniAD,0.0208,0.0415,0.4358,0.1660

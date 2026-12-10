@@ -1,0 +1,6 @@
+model,measurement,mean_ms,median_ms,p95_ms,fps_mean,timed_samples,warmup_samples,gpu,precision,scope
+VAD-Tiny,Model forward,123.41,121.46,144.65,8.10307106393323,1000,50,NVIDIA A40,FP32,forward_test; excludes data loading and host-to-GPU copy
+UniAD,Model call,748.5854,710.9176,944.4516,1.3358529300731752,400,20,NVIDIA A40,As reported in benchmark environment,"mod(return_loss=False, rescale=True, **kw); excludes dataloader and scatter_kwargs"
+ST-P3,Forward pass,664.5,665.0,667.1,1.5048908954100828,300,20,NVIDIA A40,FP32,forward pass on preloaded GPU samples; excludes data loading and GPU transfer
+ST-P3,Total (forward + planning),690.8,688.8,696.6,1.447596988998263,300,20,NVIDIA A40,FP32,forward pass plus planning; excludes data loading and GPU transfer
+ST-P3,Planning only,26.3,23.8,34.4,38.02281368821293,300,20,NVIDIA A40,FP32,planning component only; not a full-model FPS

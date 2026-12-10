@@ -1,0 +1,4 @@
+Model,GPU,Batch_size,Warmup_runs,Timed_runs,Mean_ms,Median_ms,P95_ms,FPS,Peak_GPU_memory_GB,Notes
+ST-P3,NVIDIA A40,1,50,500,,,,,,
+VAD-Tiny,NVIDIA A40,1,50,500,,,,,,
+UniAD,NVIDIA A40,1,50,500,,,,,,

@@ -1,0 +1,27 @@
+TEAM 24 COMPARATIVE ANALYSIS
+============================
+
+Dataset: nuScenes validation, common 4819 samples
+Models: ST-P3, VAD-Tiny, UniAD
+
+SINGLE-TIME L2 (m)
+ST-P3        1.7187, 3.2712, 4.8754, 3.2885
+VAD-Tiny     0.5447, 1.1084, 1.8887, 1.1806
+UniAD        0.3861, 0.8076, 1.5310, 0.9082
+
+CUMULATIVE-MEAN L2 (m)
+ST-P3        1.3266, 2.1024, 2.8950, 2.1080
+VAD-Tiny     0.4176, 0.6884, 1.0173, 0.7078
+UniAD        0.3241, 0.5040, 0.7798, 0.5360
+
+BOX COLLISION (%)
+ST-P3        0.2500, 0.6000, 1.2400, 0.6967
+VAD-Tiny     0.1038, 0.1556, 0.3735, 0.2110
+UniAD        0.0208, 0.0415, 0.4358, 0.1660
+
+LIMITATIONS / REMAINING WORK
+1. UniAD per-sample trajectory coordinates have not yet been exported.
+2. Three-model trajectory overlays require UniAD per-sample predictions.
+3. Latency measurements are not yet populated.
+4. Collision values come from model-specific evaluators; verify exact definitions before claiming strict equivalence.
+5. ST-P3 collision values are evaluator-reported values carried over from the existing team analysis script.

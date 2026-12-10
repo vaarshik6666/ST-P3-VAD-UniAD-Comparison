@@ -1,0 +1,4 @@
+Selection,NuScenes_token,STP3_3s_error_m,VAD_3s_error_m
+median_STP3_error,79aff65b2bac421da7744d43b2de7bb3,3.5565,1.3312
+90th_percentile_STP3_error,abc3bcd0053842e482d2296fc55cc405,10.7980,0.0077
+worst_STP3_error,ba27b2b3711a46c2969c60269ce4c0ef,28.3190,3.3740
