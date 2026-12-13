@@ -1,0 +1,5 @@
+metric,definition,1s,2s,3s
+L2_m,A_single_time,0.3860,0.8076,1.5310
+L2_m,B_running_mean,0.3241,0.5040,0.7798
+box_collision_percent,A_single_time,0.0208,0.0415,0.4358
+box_collision_percent,B_running_mean,0.0208,0.0208,0.1210
